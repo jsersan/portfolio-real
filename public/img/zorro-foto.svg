@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Foto de zorro"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfd0"/><stop offset="1" stop-color="#d4c4ad"/></linearGradient><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a62"/><stop offset="1" stop-color="#8a6c48"/></linearGradient><radialGradient id="v" cx="50%" cy="45%" r="70%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter><filter id="s"><feColorMatrix type="saturate" values="0.78"/></filter></defs><rect width="800" height="800" fill="url(#w)"/><rect y="640" width="800" height="160" fill="url(#m)"/><rect y="650" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="670" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="690" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="710" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="730" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="750" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="770" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="790" width="800" height="1.5" fill="#000" opacity="0.07"/><ellipse cx="420" cy="668" rx="230" ry="26" fill="#000" opacity="0.30" filter="url(#b)"/><g filter="url(#s)"><polygon points="250,150 335,300 210,335" fill="#d9702a"/>
+<polygon points="550,150 465,300 590,335" fill="#c4621f"/>
+<polygon points="262,205 318,295 235,318" fill="#7a3b17"/>
+<polygon points="538,205 482,295 565,318" fill="#6a3212"/>
+<polygon points="210,335 335,300 400,430" fill="#e8873a"/>
+<polygon points="335,300 465,300 400,430" fill="#f29a4e"/>
+<polygon points="465,300 590,335 400,430" fill="#d9702a"/>
+<polygon points="210,335 400,430 280,520" fill="#f29a4e"/>
+<polygon points="590,335 400,430 520,520" fill="#e8873a"/>
+<polygon points="280,520 400,430 400,640" fill="#fbf1e6"/>
+<polygon points="520,520 400,430 400,640" fill="#efe2d2"/>
+<polygon points="210,335 300,410 280,520" fill="#fbf1e6"/>
+<polygon points="590,335 500,410 520,520" fill="#efe2d2"/>
+<polygon points="340,520 460,520 400,640" fill="#ffffff"/>
+<polygon points="380,590 420,590 400,622" fill="#222222"/>
+<polygon points="325,385 365,400 335,420" fill="#222222"/>
+<polygon points="475,385 435,400 465,420" fill="#222222"/></g><rect width="800" height="800" fill="url(#v)"/></svg>

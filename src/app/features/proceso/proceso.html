@@ -1,0 +1,17 @@
+<h1>Cómo trabajo</h1>
+<p class="intro">Del modelo en Blender a la figura pintada, en cinco pasos.</p>
+
+<ol class="pasos">
+  @for (p of pasos; track p.titulo; let i = $index) {
+    <li class="paso">
+      <img [src]="p.imagen" [alt]="p.alt" width="800" height="800" loading="lazy" />
+      <div>
+        <span class="num">{{ i + 1 }}</span>
+        <h2>{{ p.titulo }}</h2>
+        <p>{{ p.texto }}</p>
+      </div>
+    </li>
+  }
+</ol>
+
+<p class="cierre"><a class="btn" routerLink="/contacto">¿Quieres una figura a medida?</a></p>

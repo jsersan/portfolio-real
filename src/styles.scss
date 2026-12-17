@@ -1,0 +1,74 @@
+:root {
+  --fondo: #f6f5f2;
+  --fondo-suave: #ebe9e3;
+  --superficie: #ffffff;
+  --borde: #deddd7;
+  --texto: #1d1c1a;
+  --texto-suave: #6b6a65;
+  --acento: #6d4fe0;
+  --radio: 14px;
+  --sombra: 0 8px 24px rgb(0 0 0 / 0.1);
+  color-scheme: light;
+}
+
+// Modo oscuro: se activa con data-tema="oscuro" (lo gestiona TemaService)
+:root[data-tema='oscuro'] {
+  --fondo: #14151a;
+  --fondo-suave: #20222a;
+  --superficie: #1b1d24;
+  --borde: #2c2f39;
+  --texto: #ececf1;
+  --texto-suave: #a3a5b0;
+  --acento: #9a84ff;
+  --sombra: 0 8px 24px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+a { color: var(--acento); }
+img { max-width: 100%; }
+
+.grid-piezas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.btn {
+  display: inline-block; padding: 0.7rem 1.2rem; border: 2px solid var(--acento); border-radius: 999px;
+  background: var(--acento); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  &:hover { filter: brightness(1.08); }
+  &:disabled { opacity: 0.6; cursor: wait; }
+  &.btn-sec { background: transparent; color: var(--acento); }
+}
+
+.chip {
+  padding: 0.4rem 0.95rem; border: 1px solid var(--borde); border-radius: 999px;
+  background: var(--superficie); color: var(--texto); font: inherit; font-size: 0.9rem; cursor: pointer;
+  &.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
+}
+
+.badge {
+  display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px;
+  background: var(--fondo-suave); color: var(--texto-suave); font-size: 0.75rem; font-weight: 600;
+}
+
+.campo {
+  width: 100%; padding: 0.65rem 0.8rem; border: 1px solid var(--borde); border-radius: 10px;
+  background: var(--superficie); color: var(--texto); font: inherit;
+  &:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+}
+
+.enlace { padding: 0; border: 0; background: none; color: var(--acento); font: inherit; cursor: pointer; text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }

@@ -1,0 +1,47 @@
+diff --git a/src/app/features/contacto/contacto.ts b/src/app/features/contacto/contacto.ts
+index cd15187..3835967 100644
+--- a/src/app/features/contacto/contacto.ts
++++ b/src/app/features/contacto/contacto.ts
+@@ -1,4 +1,4 @@
+-import { Component, inject, signal } from '@angular/core';
++import { Component, effect, inject, input, signal, untracked } from '@angular/core';
+ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+ 
+ import { environment } from '../../../environments/environment';
+@@ -25,6 +25,23 @@ export class Contacto {
+     web: [''], // señuelo anti-spam: debe quedar vacío
+   });
+ 
++  /** Llega de /contacto?pieza=... gracias a withComponentInputBinding(). */
++  readonly pieza = input<string>();
++
++  constructor() {
++    // Si venimos de una pieza, precargamos el mensaje (sin pisar lo que el usuario ya haya escrito).
++    effect(() => {
++      const titulo = this.pieza()?.trim();
++      if (!titulo) return;
++      untracked(() => {
++        const ctrl = this.form.controls.mensaje;
++        if (ctrl.value.trim() === '') {
++          ctrl.setValue(`Hola, me gustaría encargar una figura parecida a «${titulo}». `);
++        }
++      });
++    });
++  }
++
+   protected invalido(campo: 'nombre' | 'email' | 'mensaje'): boolean {
+     const c = this.form.controls[campo];
+     return c.invalid && (c.touched || c.dirty);
+diff --git a/src/app/features/pieza-detalle/pieza-detalle.html b/src/app/features/pieza-detalle/pieza-detalle.html
+index af0d4ad..4b18382 100644
+--- a/src/app/features/pieza-detalle/pieza-detalle.html
++++ b/src/app/features/pieza-detalle/pieza-detalle.html
+@@ -49,7 +49,7 @@
+         }
+       </dl>
+ 
+-      <a class="btn" routerLink="/contacto">Encargar una figura parecida</a>
++      <a class="btn" routerLink="/contacto" [queryParams]="{ pieza: p.titulo }">Encargar una figura parecida</a>
+     </div>
+   </div>
+ 

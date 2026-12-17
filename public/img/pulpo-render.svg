@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Render de pulpo"><defs><radialGradient id="g" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#ecdff7"/><stop offset="1" stop-color="#c7a6e6"/></radialGradient></defs><rect width="800" height="800" fill="url(#g)"/><defs><filter id="b"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="400" cy="700" rx="210" ry="22" fill="#000" opacity="0.18" filter="url(#b)"/><g><path d="M300 520 Q250 600 300 660 Q330 700 380 660" stroke-linecap="round" fill="none" stroke="#8a5cc2" stroke-width="34"/>
+<path d="M350 540 Q330 650 380 710" stroke-linecap="round" fill="none" stroke="#7a4cb2" stroke-width="34"/>
+<path d="M450 540 Q470 650 420 710" stroke-linecap="round" fill="none" stroke="#7a4cb2" stroke-width="34"/>
+<path d="M500 520 Q550 600 500 660 Q470 700 420 660" stroke-linecap="round" fill="none" stroke="#8a5cc2" stroke-width="34"/>
+<path d="M270 480 Q170 520 190 620" stroke-linecap="round" fill="none" stroke="#8a5cc2" stroke-width="30"/>
+<path d="M530 480 Q640 480 650 380" stroke-linecap="round" fill="none" stroke="#8a5cc2" stroke-width="30"/>
+<path d="M650 380 L700 160" stroke-linecap="round" fill="none" stroke="#cfd6dd" stroke-width="10"/>
+<rect x="636" y="370" width="36" height="70" rx="8" transform="rotate(8 654 400)" fill="#3a2a1a"/>
+<ellipse cx="400" cy="400" rx="150" ry="150" fill="#9d6ad6"/>
+<path d="M240 330 Q400 160 560 330 Q400 290 240 330 Z" fill="#8e1f2c"/>
+<rect x="236" y="320" width="328" height="26" rx="12" fill="#5c121b"/>
+<polygon points="400,130 380,215 420,215" fill="#e0b23a"/>
+<ellipse cx="350" cy="400" rx="26" ry="34" fill="#ffffff"/>
+<ellipse cx="450" cy="400" rx="26" ry="34" fill="#ffffff"/>
+<circle cx="354" cy="406" r="14" fill="#111111"/>
+<circle cx="446" cy="406" r="14" fill="#111111"/>
+<path d="M365 470 Q400 495 435 470" stroke="#4a2a72" stroke-width="7" stroke-linecap="round" fill="none"/></g></svg>

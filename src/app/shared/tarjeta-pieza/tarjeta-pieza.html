@@ -1,0 +1,13 @@
+<a class="tarjeta" [routerLink]="['/pieza', pieza().slug]">
+  <div class="marco">
+    <img [src]="pieza().portadaUrl" [alt]="pieza().titulo" width="800" height="800" loading="lazy" />
+    @if (pieza().modeloGlbUrl) {
+      <span class="sello-3d" title="Incluye visor 3D">3D</span>
+    }
+  </div>
+  <div class="cuerpo">
+    <span class="badge">{{ etiquetaCategoria(pieza().categoria) }}</span>
+    <h3>{{ pieza().titulo }}</h3>
+    <p class="meta">{{ pieza().etiquetas.slice(0, 3).join(' · ') }}</p>
+  </div>
+</a>

@@ -1,0 +1,44 @@
+<h1>Contacto</h1>
+<p class="intro">Cuéntame qué figura tienes en mente: tamaño aproximado, referencias y para cuándo la necesitas.</p>
+
+@if (modoDemo) {
+  <p class="aviso">Modo demostración: los mensajes no se envían a ninguna parte.</p>
+}
+
+@if (estado() === 'ok') {
+  <p class="exito" role="status">¡Mensaje enviado! Te responderé lo antes posible.</p>
+  <button type="button" class="btn btn-sec" (click)="estado.set('inicial')">Enviar otro</button>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <label>Nombre
+      <input class="campo" formControlName="nombre" autocomplete="name" />
+      @if (invalido('nombre')) { <small class="error">Escribe tu nombre.</small> }
+    </label>
+
+    <label>Email
+      <input class="campo" type="email" formControlName="email" autocomplete="email" />
+      @if (invalido('email')) { <small class="error">Introduce un email válido.</small> }
+    </label>
+
+    <label>Asunto
+      <select class="campo" formControlName="tipo">
+        @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+      </select>
+    </label>
+
+    <label>Mensaje
+      <textarea class="campo" rows="6" formControlName="mensaje"></textarea>
+      @if (invalido('mensaje')) { <small class="error">Cuéntame un poco más (mínimo 10 caracteres).</small> }
+    </label>
+
+    <input class="senuelo" type="text" formControlName="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    @if (estado() === 'error') {
+      <p class="error" role="alert">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
+    }
+
+    <button class="btn" type="submit" [disabled]="estado() === 'enviando'">
+      {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
+    </button>
+  </form>
+}

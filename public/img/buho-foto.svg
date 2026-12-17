@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Foto de buho"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfd0"/><stop offset="1" stop-color="#d4c4ad"/></linearGradient><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a62"/><stop offset="1" stop-color="#8a6c48"/></linearGradient><radialGradient id="v" cx="50%" cy="45%" r="70%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter><filter id="s"><feColorMatrix type="saturate" values="0.78"/></filter></defs><rect width="800" height="800" fill="url(#w)"/><rect y="640" width="800" height="160" fill="url(#m)"/><rect y="650" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="670" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="690" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="710" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="730" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="750" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="770" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="790" width="800" height="1.5" fill="#000" opacity="0.07"/><ellipse cx="420" cy="668" rx="230" ry="26" fill="#000" opacity="0.30" filter="url(#b)"/><g filter="url(#s)"><rect x="150" y="640" width="500" height="36" rx="18" fill="#6b4a2c"/>
+<ellipse cx="400" cy="430" rx="170" ry="210" fill="#8b6b4a"/>
+<polygon points="260,260 280,150 340,235" fill="#6e5238"/>
+<polygon points="540,260 520,150 460,235" fill="#6e5238"/>
+<ellipse cx="400" cy="470" rx="118" ry="150" fill="#e7d3b0"/>
+<circle cx="310" cy="470" r="16" fill="#cdb58a"/>
+<circle cx="360" cy="500" r="16" fill="#cdb58a"/>
+<circle cx="440" cy="500" r="16" fill="#cdb58a"/>
+<circle cx="490" cy="470" r="16" fill="#cdb58a"/>
+<circle cx="400" cy="540" r="16" fill="#cdb58a"/>
+<circle cx="350" cy="560" r="16" fill="#cdb58a"/>
+<circle cx="450" cy="560" r="16" fill="#cdb58a"/>
+<ellipse cx="215" cy="430" rx="46" ry="140" transform="rotate(12 215 430)" fill="#6e5238"/>
+<ellipse cx="585" cy="430" rx="46" ry="140" transform="rotate(-12 585 430)" fill="#6e5238"/>
+<circle cx="335" cy="330" r="62" fill="#f3ead9"/>
+<circle cx="465" cy="330" r="62" fill="#f3ead9"/>
+<circle cx="335" cy="330" r="36" fill="#e8a22e"/>
+<circle cx="465" cy="330" r="36" fill="#e8a22e"/>
+<circle cx="335" cy="330" r="18" fill="#111111"/>
+<circle cx="465" cy="330" r="18" fill="#111111"/>
+<circle cx="326" cy="321" r="6" fill="#ffffff"/>
+<circle cx="456" cy="321" r="6" fill="#ffffff"/>
+<polygon points="385,370 415,370 400,410" fill="#d98a2b"/>
+<polygon points="340,640 360,640 350,668" fill="#d98a2b"/>
+<polygon points="440,640 460,640 450,668" fill="#d98a2b"/></g><rect width="800" height="800" fill="url(#v)"/></svg>

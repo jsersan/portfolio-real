@@ -1,0 +1,195 @@
+diff --git a/src/app/app.html b/src/app/app.html
+index 655b289..bf5d459 100644
+--- a/src/app/app.html
++++ b/src/app/app.html
+@@ -6,6 +6,23 @@
+     <a routerLink="/proceso" routerLinkActive="activo">Proceso</a>
+     <a routerLink="/contacto" routerLinkActive="activo">Contacto</a>
+   </nav>
++
++  <div class="tema">
++    <span class="tema-icono" aria-hidden="true">{{ tema.oscuro() ? '🌙' : '☀️' }}</span>
++    <label class="tema-label" for="interruptor-tema">Modo noche</label>
++    <button
++      id="interruptor-tema"
++      type="button"
++      role="switch"
++      class="slider"
++      [class.activo]="tema.oscuro()"
++      [attr.aria-checked]="tema.oscuro()"
++      aria-label="Modo noche"
++      (click)="tema.alternar()"
++    >
++      <span class="bola"></span>
++    </button>
++  </div>
+ </header>
+ 
+ <main class="contenido">
+diff --git a/src/app/app.scss b/src/app/app.scss
+index 37fb435..a7e5eb9 100644
+--- a/src/app/app.scss
++++ b/src/app/app.scss
+@@ -11,6 +11,19 @@
+       &.activo { color: var(--texto); font-weight: 600; border-bottom: 2px solid var(--acento); } } }
+ }
+ 
++.tema { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--texto-suave);
++  .tema-icono { font-size: 1.1rem; line-height: 1; }
++  .tema-label { cursor: pointer; }
++}
++
++.slider {
++  position: relative; width: 44px; height: 24px; padding: 0; border: 0; border-radius: 999px;
++  background: var(--borde); cursor: pointer; transition: background-color 0.2s;
++  .bola { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
++    background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); transition: transform 0.2s; }
++  &.activo { background: var(--acento); .bola { transform: translateX(20px); } }
++}
++
+ .contenido { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+ 
+ .pie { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+diff --git a/src/app/app.ts b/src/app/app.ts
+index 19dc370..f59f1bb 100644
+--- a/src/app/app.ts
++++ b/src/app/app.ts
+@@ -1,7 +1,8 @@
+-import { Component } from '@angular/core';
++import { Component, inject } from '@angular/core';
+ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+ 
+ import { environment } from '../environments/environment';
++import { TemaService } from './core/tema.service';
+ 
+ @Component({
+   selector: 'app-root',
+@@ -11,5 +12,6 @@ import { environment } from '../environments/environment';
+ })
+ export class App {
+   protected readonly modoEjemplo = environment.usarDatosDeEjemplo;
++  protected readonly tema = inject(TemaService);
+   protected readonly anio = new Date().getFullYear();
+ }
+diff --git a/src/app/core/tema.service.ts b/src/app/core/tema.service.ts
+new file mode 100644
+index 0000000..d0a004a
+--- /dev/null
++++ b/src/app/core/tema.service.ts
+@@ -0,0 +1,47 @@
++import { Injectable, signal } from '@angular/core';
++
++export type Tema = 'claro' | 'oscuro';
++
++const CLAVE = 'portfolio-tema';
++
++@Injectable({ providedIn: 'root' })
++export class TemaService {
++  /** Tema activo. true = oscuro. */
++  readonly oscuro = signal<boolean>(this.temaInicial() === 'oscuro');
++
++  constructor() {
++    this.aplicar();
++  }
++
++  alternar(): void {
++    this.establecer(this.oscuro() ? 'claro' : 'oscuro');
++  }
++
++  establecer(tema: Tema): void {
++    this.oscuro.set(tema === 'oscuro');
++    try {
++      localStorage.setItem(CLAVE, tema);
++    } catch {
++      /* almacenamiento no disponible: el tema solo dura la sesión */
++    }
++    this.aplicar();
++  }
++
++  private aplicar(): void {
++    const tema: Tema = this.oscuro() ? 'oscuro' : 'claro';
++    const raiz = document.documentElement;
++    raiz.setAttribute('data-tema', tema);
++    raiz.style.colorScheme = this.oscuro() ? 'dark' : 'light';
++  }
++
++  /** Preferencia guardada; si no hay, la del sistema operativo. */
++  private temaInicial(): Tema {
++    try {
++      const guardado = localStorage.getItem(CLAVE);
++      if (guardado === 'claro' || guardado === 'oscuro') return guardado;
++    } catch {
++      /* ignorar */
++    }
++    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
++  }
++}
+diff --git a/src/index.html b/src/index.html
+index 5fe0477..fbe8885 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -6,6 +6,19 @@
+   <base href="/">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="icon" type="image/x-icon" href="favicon.ico">
++  <script>
++    // Aplica el tema guardado antes de que cargue Angular (evita el parpadeo)
++    (function () {
++      try {
++        var t = localStorage.getItem('portfolio-tema');
++        if (t !== 'claro' && t !== 'oscuro') {
++          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
++        }
++        document.documentElement.setAttribute('data-tema', t);
++        document.documentElement.style.colorScheme = t === 'oscuro' ? 'dark' : 'light';
++      } catch (e) {}
++    })();
++  </script>
+ </head>
+ <body>
+   <app-root></app-root>
+diff --git a/src/styles.scss b/src/styles.scss
+index 0024e2e..aa7180c 100644
+--- a/src/styles.scss
++++ b/src/styles.scss
+@@ -8,20 +8,20 @@
+   --acento: #6d4fe0;
+   --radio: 14px;
+   --sombra: 0 8px 24px rgb(0 0 0 / 0.1);
+-  color-scheme: light dark;
++  color-scheme: light;
+ }
+ 
+-@media (prefers-color-scheme: dark) {
+-  :root {
+-    --fondo: #14151a;
+-    --fondo-suave: #20222a;
+-    --superficie: #1b1d24;
+-    --borde: #2c2f39;
+-    --texto: #ececf1;
+-    --texto-suave: #a3a5b0;
+-    --acento: #9a84ff;
+-    --sombra: 0 8px 24px rgb(0 0 0 / 0.45);
+-  }
++// Modo oscuro: se activa con data-tema="oscuro" (lo gestiona TemaService)
++:root[data-tema='oscuro'] {
++  --fondo: #14151a;
++  --fondo-suave: #20222a;
++  --superficie: #1b1d24;
++  --borde: #2c2f39;
++  --texto: #ececf1;
++  --texto-suave: #a3a5b0;
++  --acento: #9a84ff;
++  --sombra: 0 8px 24px rgb(0 0 0 / 0.45);
++  color-scheme: dark;
+ }
+ 
+ * { box-sizing: border-box; }
+@@ -32,6 +32,7 @@ body {
+   background: var(--fondo);
+   color: var(--texto);
+   line-height: 1.5;
++  transition: background-color 0.25s, color 0.25s;
+ }
+ 
+ a { color: var(--acento); }

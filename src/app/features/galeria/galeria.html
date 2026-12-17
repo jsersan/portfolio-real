@@ -1,0 +1,55 @@
+<h1>Galería</h1>
+
+<div class="filtros">
+  <input
+    type="search"
+    class="campo"
+    placeholder="Buscar por nombre, etiqueta…"
+    aria-label="Buscar piezas"
+    [value]="busqueda()"
+    (input)="busqueda.set(valor($event))"
+  />
+
+  @if (impresiones().length) {
+    <select class="campo" aria-label="Tipo de impresión" [value]="impresion()" (change)="impresion.set($any(valor($event)))">
+      <option value="todas">Cualquier impresión</option>
+      @for (i of impresiones(); track i) {
+        <option [value]="i">{{ i }}</option>
+      }
+    </select>
+  }
+
+  <select class="campo" aria-label="Ordenar" [value]="orden()" (change)="orden.set($any(valor($event)))">
+    <option value="recientes">Más recientes</option>
+    <option value="antiguas">Más antiguas</option>
+    <option value="titulo">Por título (A-Z)</option>
+  </select>
+</div>
+
+<div class="chips" role="group" aria-label="Categoría">
+  <button type="button" class="chip" [class.activo]="categoria() === 'todas'" (click)="categoria.set('todas')">Todas</button>
+  @for (c of categorias; track c.valor) {
+    <button type="button" class="chip" [class.activo]="categoria() === c.valor" (click)="categoria.set(c.valor)">
+      {{ c.etiqueta }}
+    </button>
+  }
+</div>
+
+@if (piezas() === undefined) {
+  <p class="estado">Cargando piezas…</p>
+} @else {
+  <p class="estado" aria-live="polite">
+    {{ filtradas().length }} {{ filtradas().length === 1 ? 'pieza' : 'piezas' }}
+    @if (hayFiltros()) { · <button type="button" class="enlace" (click)="limpiar()">Quitar filtros</button> }
+  </p>
+
+  @if (filtradas().length) {
+    <div class="grid-piezas">
+      @for (p of filtradas(); track p.id) {
+        <app-tarjeta-pieza [pieza]="p" />
+      }
+    </div>
+  } @else {
+    <p class="vacio">No hay piezas con esos filtros.</p>
+  }
+}

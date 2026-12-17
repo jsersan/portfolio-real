@@ -1,0 +1,48 @@
+<section class="hero">
+  <div class="hero-texto">
+    <p class="sobretitulo">Blender · Impresión 3D · Pintura</p>
+    <h1>Esculturas, art toys y miniaturas</h1>
+    <p class="lead">
+      Figuras, objetos para casa, juegos y encargos a medida: diseñados en 3D, impresos y acabados con cuidado.
+      Entra en cada pieza para verla de cerca.
+    </p>
+    <div class="acciones">
+      <a class="btn" routerLink="/galeria">Ver la galería</a>
+      <a class="btn btn-sec" routerLink="/contacto">Pedir una figura</a>
+    </div>
+  </div>
+
+  @if (destacada(); as p) {
+    <a class="hero-imagen" [routerLink]="['/pieza', p.slug]" [attr.aria-label]="'Ver ' + p.titulo">
+      <img [src]="p.portadaUrl" [alt]="p.titulo" width="800" height="800" />
+      <span class="pie">Destacada · {{ p.titulo }}</span>
+    </a>
+  }
+</section>
+
+@if (recientes().length) {
+  <section class="bloque">
+    <div class="bloque-cabecera">
+      <h2>Últimas piezas</h2>
+      <a routerLink="/galeria">Ver todas →</a>
+    </div>
+    <div class="grid-piezas">
+      @for (p of recientes(); track p.id) {
+        <app-tarjeta-pieza [pieza]="p" />
+      }
+    </div>
+  </section>
+}
+
+<section class="bloque">
+  <h2>Explorar por tipo</h2>
+  <div class="categorias">
+    @for (c of categorias(); track c.valor) {
+      <a class="categoria" routerLink="/galeria" [queryParams]="{ categoria: c.valor }">
+        <strong>{{ c.etiqueta }}</strong>
+        <span>{{ c.descripcion }}</span>
+        <small>{{ c.total }} {{ c.total === 1 ? 'pieza' : 'piezas' }}</small>
+      </a>
+    }
+  </div>
+</section>

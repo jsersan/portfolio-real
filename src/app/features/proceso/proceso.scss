@@ -1,0 +1,11 @@
+h1 { margin: 0 0 0.4rem; }
+.intro { color: var(--texto-suave); margin: 0 0 2rem; }
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+.paso { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: center;
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+  img { width: 100%; height: auto; border-radius: var(--radio); box-shadow: var(--sombra); }
+  h2 { margin: 0.3rem 0 0.4rem; font-size: 1.25rem; }
+  p { margin: 0; line-height: 1.6; color: var(--texto-suave); } }
+.num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--acento); color: #fff; font-weight: 700; }
+.cierre { margin-top: 2.5rem; }

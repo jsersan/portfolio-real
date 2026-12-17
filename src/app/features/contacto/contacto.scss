@@ -1,0 +1,9 @@
+:host { display: block; max-width: 640px; }
+h1 { margin: 0 0 0.4rem; }
+.intro { color: var(--texto-suave); margin: 0 0 1.5rem; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: 0.35rem; font-weight: 600; }
+.error { color: #d6336c; font-weight: 400; }
+.exito { padding: 1rem; border-radius: var(--radio); background: var(--fondo-suave); }
+.aviso { padding: 0.6rem 0.9rem; border-radius: var(--radio); background: var(--fondo-suave); color: var(--texto-suave); font-size: 0.9rem; }
+.senuelo { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

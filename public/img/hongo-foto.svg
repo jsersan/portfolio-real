@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Foto de hongo"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfd0"/><stop offset="1" stop-color="#d4c4ad"/></linearGradient><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a62"/><stop offset="1" stop-color="#8a6c48"/></linearGradient><radialGradient id="v" cx="50%" cy="45%" r="70%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter><filter id="s"><feColorMatrix type="saturate" values="0.78"/></filter></defs><rect width="800" height="800" fill="url(#w)"/><rect y="640" width="800" height="160" fill="url(#m)"/><rect y="650" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="670" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="690" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="710" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="730" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="750" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="770" width="800" height="1.5" fill="#000" opacity="0.07"/><rect y="790" width="800" height="1.5" fill="#000" opacity="0.07"/><ellipse cx="420" cy="668" rx="230" ry="26" fill="#000" opacity="0.30" filter="url(#b)"/><g filter="url(#s)"><path d="M330 380 Q320 560 300 660 Q400 700 500 660 Q480 560 470 380 Z" fill="#f3e3c3"/>
+<ellipse cx="400" cy="330" rx="260" ry="170" fill="#d93b3b"/>
+<path d="M140 340 Q400 420 660 340 Q640 400 400 420 Q160 400 140 340 Z" fill="#b52d2d"/>
+<circle cx="300" cy="250" r="34" fill="#fff7ea"/>
+<circle cx="480" cy="220" r="28" fill="#fff7ea"/>
+<circle cx="400" cy="300" r="22" fill="#fff7ea"/>
+<circle cx="560" cy="310" r="26" fill="#fff7ea"/>
+<circle cx="230" cy="330" r="20" fill="#fff7ea"/>
+<ellipse cx="360" cy="500" rx="14" ry="24" fill="#1c1c1c"/>
+<ellipse cx="440" cy="500" rx="14" ry="24" fill="#1c1c1c"/>
+<ellipse cx="330" cy="540" rx="20" ry="11" fill="#f2a0a0"/>
+<ellipse cx="470" cy="540" rx="20" ry="11" fill="#f2a0a0"/>
+<path d="M375 545 Q400 565 425 545" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="260" cy="680" rx="60" ry="24" fill="#8aa86b"/>
+<ellipse cx="560" cy="676" rx="54" ry="22" fill="#8aa86b"/></g><rect width="800" height="800" fill="url(#v)"/></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Render de gato"><defs><radialGradient id="g" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#dfe6f7"/><stop offset="1" stop-color="#b9c6ec"/></radialGradient></defs><rect width="800" height="800" fill="url(#g)"/><defs><filter id="b"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="400" cy="700" rx="210" ry="22" fill="#000" opacity="0.18" filter="url(#b)"/><g><rect x="270" y="420" width="260" height="200" rx="70" fill="#f2f2f2"/>
+<rect x="210" y="430" width="50" height="150" rx="25" transform="rotate(18 235 430)" fill="#e6e6e6"/>
+<rect x="540" y="430" width="50" height="150" rx="25" transform="rotate(-18 565 430)" fill="#e6e6e6"/>
+<rect x="320" y="420" width="160" height="100" rx="20" fill="#dfe3ea"/>
+<circle cx="370" cy="470" r="14" fill="#e84a3c"/>
+<circle cx="430" cy="470" r="14" fill="#4a90d9"/>
+<ellipse cx="340" cy="640" rx="60" ry="34" fill="#f2f2f2"/>
+<ellipse cx="460" cy="640" rx="60" ry="34" fill="#f2f2f2"/>
+<polygon points="300,200 330,100 380,175" fill="#f09a3e"/>
+<polygon points="500,200 470,100 420,175" fill="#f09a3e"/>
+<polygon points="318,190 332,135 360,180" fill="#f5b8c0"/>
+<polygon points="482,190 468,135 440,180" fill="#f5b8c0"/>
+<circle cx="400" cy="270" r="125" fill="#f09a3e"/>
+<ellipse cx="400" cy="285" rx="100" ry="78" opacity="0.9" fill="#cfe9ff"/>
+<ellipse cx="400" cy="285" rx="100" ry="78" stroke="#9aa3ad" stroke-width="8" fill="none"/>
+<circle cx="365" cy="280" r="12" fill="#1c1c1c"/>
+<circle cx="435" cy="280" r="12" fill="#1c1c1c"/>
+<polygon points="390,305 410,305 400,318" fill="#e8788a"/>
+<path d="M520 520 Q620 520 610 600" stroke-linecap="round" fill="none" stroke="#f09a3e" stroke-width="22"/></g></svg>

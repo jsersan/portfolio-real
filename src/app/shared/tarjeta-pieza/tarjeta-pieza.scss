@@ -1,0 +1,41 @@
+:host { display: block; }
+
+.tarjeta {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover, &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+  }
+}
+
+.marco {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--fondo-suave);
+
+  img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
+}
+
+.sello-3d {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--acento);
+  color: #fff;
+}
+
+.cuerpo { padding: 0.9rem 1rem 1.1rem; }
+h3 { margin: 0.5rem 0 0.2rem; font-size: 1.05rem; }
+.meta { margin: 0; color: var(--texto-suave); font-size: 0.85rem; }

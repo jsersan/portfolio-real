@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Sustituye por tu UID (Authentication → Usuarios en la consola de Firebase).
+    function esAdmin() {
+      return request.auth != null && request.auth.uid == 'PEGA_AQUI_TU_UID';
+    }
+
+    // Piezas: lectura pública solo de las publicadas; escritura solo tú.
+    match /piezas/{id} {
+      allow read: if resource.data.publicada == true || esAdmin();
+      allow write: if esAdmin();
+    }
+  }
+}

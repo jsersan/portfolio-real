@@ -1,0 +1,32 @@
+.volver { display: inline-block; margin-bottom: 1rem; }
+.detalle { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: start;
+  @media (max-width: 800px) { grid-template-columns: 1fr; } }
+
+.principal { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; background: none;
+  border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra);
+  img { display: block; width: 100%; height: auto; } }
+
+.miniaturas { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 0.9rem 0 0;
+  button { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 92px; padding: 0.3rem;
+    border: 2px solid transparent; border-radius: 10px; background: var(--superficie); color: inherit; cursor: pointer;
+    img { width: 100%; height: auto; border-radius: 6px; }
+    span { font-size: 0.72rem; color: var(--texto-suave); }
+    &.activa { border-color: var(--acento); } }
+  .b3d { justify-content: center; min-height: 92px; strong { font-size: 1.4rem; color: var(--acento); } } }
+
+.info { h1 { margin: 0.6rem 0 0.2rem; font-size: clamp(1.7rem, 4vw, 2.4rem); } h2 { margin: 1.8rem 0 0.6rem; font-size: 1.15rem; } }
+.desc { line-height: 1.6; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 1rem 0 0;
+  li { color: var(--texto-suave); font-size: 0.85rem; } }
+
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.2rem; margin: 0 0 1.8rem;
+  dt { color: var(--texto-suave); } dd { margin: 0; } }
+
+.relacionadas { margin-top: 3.5rem; h2 { margin: 0 0 1rem; } }
+.vacio { padding: 3rem 0; text-align: center; color: var(--texto-suave); }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.5rem;
+  background: rgb(0 0 0 / 0.85); cursor: zoom-out;
+  img { max-width: min(92vw, 900px); max-height: 90vh; border-radius: var(--radio); background: #fff; }
+  .cerrar { position: absolute; top: 1rem; right: 1rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%;
+    font-size: 1.1rem; cursor: pointer; } }

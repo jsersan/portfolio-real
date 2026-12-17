@@ -1,0 +1,76 @@
+@if (pieza(); as p) {
+  <a class="volver" routerLink="/galeria">← Volver a la galería</a>
+
+  <div class="detalle">
+    <div class="visor">
+      @if (vista() === '3d' && p.modeloGlbUrl) {
+        <app-visor-3d [src]="p.modeloGlbUrl" [alt]="'Modelo 3D de ' + p.titulo" />
+      } @else if (imagenActiva(); as img) {
+        <button type="button" class="principal" (click)="ampliada.set(true)" aria-label="Ampliar imagen">
+          <img [src]="img.url" [alt]="img.alt" width="800" height="800" />
+        </button>
+      }
+
+      <ul class="miniaturas">
+        @for (img of p.imagenes; track img.url; let i = $index) {
+          <li>
+            <button type="button" [class.activa]="vista() === 'fotos' && i === seleccion()" (click)="elegir(i)">
+              <img [src]="img.url" [alt]="img.alt" width="120" height="120" loading="lazy" />
+              <span>{{ etiquetaTipo(img.tipo) }}</span>
+            </button>
+          </li>
+        }
+        @if (p.modeloGlbUrl) {
+          <li>
+            <button type="button" class="b3d" [class.activa]="vista() === '3d'" (click)="vista.set('3d')">
+              <strong>3D</strong>
+              <span>Girar modelo</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="info">
+      <span class="badge">{{ etiquetaCategoria(p.categoria) }}</span>
+      <h1>{{ p.titulo }}</h1>
+      <p class="desc">{{ p.descripcion }}</p>
+
+      <ul class="etiquetas">
+        @for (e of p.etiquetas; track e) { <li>#{{ e }}</li> }
+      </ul>
+
+      @if (ficha().length) {
+        <h2>Ficha técnica</h2>
+        <dl class="ficha">
+          @for (f of ficha(); track f[0]) {
+            <dt>{{ f[0] }}</dt>
+            <dd>{{ f[1] }}</dd>
+          }
+        </dl>
+      }
+
+      <a class="btn" routerLink="/contacto" [queryParams]="{ pieza: p.titulo }">Encargar una figura parecida</a>
+    </div>
+  </div>
+
+  @if (relacionadas().length) {
+    <section class="relacionadas">
+      <h2>Más piezas</h2>
+      <div class="grid-piezas">
+        @for (r of relacionadas(); track r.id) { <app-tarjeta-pieza [pieza]="r" /> }
+      </div>
+    </section>
+  }
+
+  @if (ampliada() && imagenActiva(); as img) {
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" (click)="ampliada.set(false)">
+      <img [src]="img.url" [alt]="img.alt" />
+      <button type="button" class="cerrar" aria-label="Cerrar">✕</button>
+    </div>
+  }
+} @else if (pieza() === null) {
+  <p class="vacio">No existe esa pieza. <a routerLink="/galeria">Volver a la galería</a></p>
+} @else {
+  <p class="vacio">Cargando…</p>
+}

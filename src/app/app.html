@@ -1,0 +1,34 @@
+<header class="cabecera">
+  <a class="logo" routerLink="/">◆ Portfolio de figuras</a>
+  <nav aria-label="Principal">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/galeria" routerLinkActive="activo">Galería</a>
+    <a routerLink="/proceso" routerLinkActive="activo">Proceso</a>
+    <a routerLink="/contacto" routerLinkActive="activo">Contacto</a>
+  </nav>
+
+  <div class="tema">
+    <span class="tema-icono" aria-hidden="true">{{ tema.oscuro() ? '🌙' : '☀️' }}</span>
+    <label class="tema-label" for="interruptor-tema">Modo noche</label>
+    <button
+      id="interruptor-tema"
+      type="button"
+      role="switch"
+      class="slider"
+      [class.activo]="tema.oscuro()"
+      [attr.aria-checked]="tema.oscuro()"
+      aria-label="Modo noche"
+      (click)="tema.alternar()"
+    >
+      <span class="bola"></span>
+    </button>
+  </div>
+</header>
+
+<main class="contenido">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <span>© {{ anio }} Portfolio de figuras · Blender + impresión 3D</span>
+</footer>
