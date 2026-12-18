@@ -9,6 +9,7 @@ Portfolio web de **figuras de arte modeladas con Blender e impresas en 3D**: esc
 ![Estado](https://img.shields.io/badge/estado-en%20desarrollo-orange)
 
 🌐 **Demo en producción:** <https://txemaserrano.com/angular/portfolio/>
+
 🌐 **app Real:** <https://txemaserrano.com/angular/figuras/>
 
 ---
