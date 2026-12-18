@@ -325,5 +325,3 @@ Angular CLI no incluye un framework e2e por defecto; elige el que prefieras (Pla
 Aún no se ha definido una licencia para este repositorio. Añade un archivo `LICENSE` (por ejemplo MIT) o indica que todos los derechos están reservados.
 
 > Las imágenes y los modelos 3D de las figuras son obra del autor; conviene indicar expresamente las condiciones de uso (por ejemplo, **© todos los derechos reservados** o Creative Commons).
-# portfolio-fenix
-# portfolio-real
